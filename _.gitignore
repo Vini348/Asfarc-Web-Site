@@ -1,0 +1,46 @@
+# ---------- Segredos (NUNCA versionar) ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Dependências e builds ----------
+node_modules/
+.pnp.*
+.yarn/
+dist/
+build/
+out/
+.next/
+.nuxt/
+.svelte-kit/
+.cache/
+.parcel-cache/
+coverage/
+
+# ---------- Supabase local / CLI ----------
+supabase/.temp/
+supabase/.branches/
+.supabase/
+
+# ---------- Hospedagem ----------
+.vercel/
+.netlify/
+
+# ---------- Logs e temporários ----------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+resp.json
+*.tmp
+*.bak
+
+# ---------- Sistema e editores ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
