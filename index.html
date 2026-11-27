@@ -27,7 +27,6 @@ button{font:inherit;color:inherit;cursor:pointer;background:none;border:0}
 :focus-visible{outline:2px solid var(--silver);outline-offset:3px}
 section{scroll-margin-top:76px}
 .mut{color:var(--mut)}[hidden]{display:none!important}
-#modeban{position:relative;z-index:2;background:#7a0309;border-bottom:1px solid var(--red);color:#fff;text-align:center;font-size:13px;padding:8px 4vw;line-height:1.4}
 #prg{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:3px;background:var(--red);z-index:80;width:0}
 .bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60% 55% at 50% 45%,#5a0208 0%,#1a0204 45%,#050505 80%)}
 .bg i{position:absolute;inset:-10%;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(192,192,192,.035) 46px 47px);transition:transform .3s ease-out}
@@ -49,8 +48,8 @@ nav li button:hover::after,nav li button[aria-current]::after{transform:scaleX(1
 .chip:hover{border-color:var(--silver)}.chip:active{transform:scale(.96)}.chip:disabled{opacity:.4;cursor:not-allowed}
 .chip.red{background:var(--red);border-color:var(--red)}
 #lang span{color:var(--mut)}#lang span.on{color:var(--white);border-bottom:2px solid var(--red)}
-main{position:relative;z-index:1;overflow-x:clip}
-.hero{min-height:calc(100vh - 70px);display:grid;place-items:center;text-align:center;padding:20px 4vw 60px;overflow:hidden}
+main{position:relative;z-index:1}
+.hero{min-height:calc(100vh - 70px);display:grid;place-items:center;text-align:center;padding:20px 4vw 60px}
 .hl{position:relative;width:min(400px,72vw);margin:0 auto;transition:transform .2s;animation:fl 6s ease-in-out infinite}
 .hl::before{content:"";position:absolute;inset:-8%;border-radius:50%;background:conic-gradient(from 0deg,transparent,#e5091499,transparent 35%,#c0c0c044,transparent 65%);filter:blur(26px);animation:spin 9s linear infinite}
 .hl img,.hl .sw{position:relative;display:block;width:100%;aspect-ratio:1}
@@ -243,7 +242,6 @@ dialog{color:var(--white)}
   <ul id="menu"></ul>
   <div class="right"><button class="chip red" id="inst" hidden data-p="INSTALAR APP" data-e="INSTALL APP">INSTALAR APP</button><button class="chip" id="lang" aria-label="Idioma / Language"></button></div>
 </nav>
-<div id="modeban" hidden role="alert"></div>
 <main>
 <section id="home" class="hero"><div>
   <div class="hl" id="hl"><img data-logo alt="Logo ASFARC Counter-Strike 2"><div class="sw" id="sw"></div></div>
@@ -308,8 +306,7 @@ const PL=()=>act('players').sort((a,b)=>(a.t||0)-(b.t||0));
 const list=()=>PL().filter(p=>grp(p)===tab&&(filter==='ALL'||p.role===filter));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const fmtD=d=>d?new Date(d+'T00:00').toLocaleDateString(lang==='pt'?'pt-BR':'en-GB'):L('A definir','TBD');
-const fail=e=>alert(L('Não foi possível salvar: ','Could not save: ')+((e&&e.message)||'')+(DB?L('\nSe persistir, peça permissão de edição ao dono do link.','\nIf it persists, ask the link owner for edit access.'):''));
-const ph=u=>u?u.length+':'+u.slice(-32):'';
+const fail=e=>alert(L('Não foi possível salvar: ','Could not save: ')+((e&&e.message)||''));
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2400)}
 /* data layer */
 function norm(n,o){o=Object.assign({},o);const mm={NUC:'nuke',CASH:'cache',DCT:'dust2'};
@@ -323,18 +320,16 @@ const toRow=(n,o)=>{const r={};COLS[n].forEach(k=>{let v=o[k];if(k==='date'||k==
 const fromRow=r=>{const o={};Object.keys(r).forEach(k=>{const v=r[k];o[k]=v==null?(k==='arch'?false:k==='mr'?{}:''):v});return o};
 async function put(n,o){
   if(SB){try{
-    if(o.photo&&String(o.photo).startsWith('data:')){const prev=(coll[n].find(x=>x.id===o.id)||{}).photo||'';
-      try{const b=await (await fetch(o.photo)).blob(),path='players/'+o.id+'.jpg',up=await SB.storage.from('asfarc').upload(path,b,{upsert:true,contentType:'image/jpeg'});if(up.error)throw up.error;o=Object.assign({},o,{photo:SB.storage.from('asfarc').getPublicUrl(path).data.publicUrl+'?v='+Date.now()})}
-      catch(e){alert(L('A foto não foi enviada: ','Photo upload failed: ')+((e&&e.message)||'')+L('\nO restante dos dados foi salvo.','\nEverything else was saved.'));o=Object.assign({},o,{photo:/^https?:/.test(prev)?prev:''})}}
+    if(o.photo&&String(o.photo).startsWith('data:')){const b=await (await fetch(o.photo)).blob(),path='players/'+o.id+'.jpg',up=await SB.storage.from('asfarc').upload(path,b,{upsert:true,contentType:'image/jpeg'});if(up.error)throw up.error;o=Object.assign({},o,{photo:SB.storage.from('asfarc').getPublicUrl(path).data.publicUrl+'?v='+Date.now()})}
     const r=await SB.from(TB[n]).upsert(toRow(n,o));if(r.error)throw r.error;coll[n]=coll[n].filter(x=>x.id!==o.id).concat([o]);changed()}catch(e){fail(e)}return}
-  if(DB){if(JSON.stringify(o).length>240000){alert(L('A foto ficou grande demais para salvar. Escolha uma imagem menor.','The photo is too large to save. Pick a smaller image.'));return}try{await DB.collection(n).doc(o.id).set(o)}catch(e){fail(e)}return}
+  if(DB){try{await DB.collection(n).doc(o.id).set(o)}catch(e){fail(e)}return}
   coll[n]=coll[n].filter(x=>x.id!==o.id).concat([o]);lsSet(n,coll[n]);changed()}
 async function del(n,id){
-  if(SB){try{const r=await SB.from(TB[n]).delete().eq('id',id);if(r.error)throw r.error;coll[n]=coll[n].filter(x=>x.id!==id);if(n==='players')SB.storage.from('asfarc').remove(['players/'+id+'.jpg']).catch(()=>{});changed()}catch(e){fail(e)}return}
+  if(SB){try{const r=await SB.from(TB[n]).delete().eq('id',id);if(r.error)throw r.error;coll[n]=coll[n].filter(x=>x.id!==id);changed()}catch(e){fail(e)}return}
   if(DB){try{await DB.collection(n).doc(id).delete()}catch(e){fail(e)}return}
   coll[n]=coll[n].filter(x=>x.id!==id);lsSet(n,coll[n]);changed()}
 const changed=()=>{if(pend)return;pend=1;requestAnimationFrame(()=>{pend=0;render();renderSecs()})};
-function setSync(){const mb=$('#modeban');mb.hidden=!!(SB||DB);mb.textContent=L('MODO LOCAL: o que você cadastrar aqui aparece só neste navegador, não para o resto do time. Abra o link logado no Claude (com permissão de edição) ou configure o Supabase.','LOCAL MODE: anything you add here shows up only in this browser, not for the rest of the team. Open the link signed in to Claude (with edit access) or set up Supabase.');$('#sync').textContent=SB?L('Conectado ao Supabase · dados em tempo real.','Connected to Supabase · live data.'):DB?L('Dados compartilhados em tempo real.','Shared data, updated in real time.'):L('Modo local: os dados ficam salvos só neste navegador.','Local mode: data is saved only in this browser.')}
+function setSync(){$('#sync').textContent=SB?L('Conectado ao Supabase · dados em tempo real.','Connected to Supabase · live data.'):DB?L('Dados compartilhados em tempo real.','Shared data, updated in real time.'):L('Modo local: os dados ficam salvos só neste navegador.','Local mode: data is saved only in this browser.')}
 const loadJs=u=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
 async function initSb(){
   await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');
@@ -368,16 +363,16 @@ const fld=(f,v)=>{const k=f[0],l=f[1],t=f[2],o=f[3],fu=f[4];v=v==null?'':v;if(t=
   else if(t==='photo')c=`<div class="phu"><img class="phv" id="phv"${v?` src="${esc(v)}"`:''} alt=""><div><input type="file" id="phf" accept="image/*"><button type="button" class="chip" id="phx">${L('Remover foto','Remove photo')}</button></div></div>`;
   else c=`<input name="${k}" type="${t==='txt'?'text':t}" value="${esc(v)}">`;
   return `<div class="${cl}"><label>${l}</label>${c}</div>`};
-function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onerror=()=>rej(new Error('read'));r.onload=()=>{const im=new Image();im.onerror=()=>rej(new Error('decode'));im.onload=()=>{let w=Math.min(480,im.width),q=.74,out='';const c=document.createElement('canvas');for(let k=0;k<6;k++){const f=w/im.width;c.width=Math.round(im.width*f);c.height=Math.round(im.height*f);c.getContext('2d').drawImage(im,0,0,c.width,c.height);out=c.toDataURL('image/jpeg',q);if(out.length<110000)break;q=Math.max(.45,q-.08);w=Math.round(w*.85)}res(out)};im.src=r.result};r.readAsDataURL(file)})}
+function shrink(file,cb){const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,520/im.width),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.75))};im.src=r.result};r.readAsDataURL(file)}
 function openForm(kind,id){
   const o=id?coll[kind].find(x=>x.id===id):null;if(id&&!o)return;
   FM={kind,o:o?Object.assign({},o):(DEF[kind]?DEF[kind]():{}),isNew:!o,photo:o?o.photo||'':''};
   const val=k=>k.startsWith('mr_')?((FM.o.mr||{})[k.slice(3)]||''):FM.o[k];
   const md=$('#md');
-  md.innerHTML=`<div class="mglow"><div class="mbox"><div class="mh"><div><small class="mk">ASFARC · ${o?L('EDITAR REGISTRO','EDIT RECORD'):L('NOVO REGISTRO','NEW RECORD')}</small><div class="mt">${TIT[kind]()}</div></div><button class="x" type="button" id="mcl" aria-label="Close">✕</button></div><form id="mf" class="mb">${SCH[kind]().map(f=>fld(f,f[2]==='photo'?FM.photo:val(f[0]))).join('')}</form><div class="mfoot"><button class="chip" type="button" id="mcn">${L('CANCELAR','CANCEL')}</button><button class="chip red" type="submit" form="mf" id="msave">${L('SALVAR','SAVE')}</button></div></div></div>`;
+  md.innerHTML=`<div class="mglow"><div class="mbox"><div class="mh"><div><small class="mk">ASFARC · ${o?L('EDITAR REGISTRO','EDIT RECORD'):L('NOVO REGISTRO','NEW RECORD')}</small><div class="mt">${TIT[kind]()}</div></div><button class="x" type="button" id="mcl" aria-label="Close">✕</button></div><form id="mf" class="mb">${SCH[kind]().map(f=>fld(f,f[2]==='photo'?FM.photo:val(f[0]))).join('')}</form><div class="mfoot"><button class="chip" type="button" id="mcn">${L('CANCELAR','CANCEL')}</button><button class="chip red" type="submit" form="mf">${L('SALVAR','SAVE')}</button></div></div></div>`;
   $('#mcl').onclick=$('#mcn').onclick=()=>md.close();
-  const pf=$('#phf');if(pf){pf.onchange=()=>{const f=pf.files[0];if(!f)return;const sv=$('#msave');sv.disabled=true;sv.textContent=L('PROCESSANDO FOTO…','PROCESSING PHOTO…');FM.busy=shrink(f).then(d=>{FM.photo=d;$('#phv').src=d}).catch(()=>{alert(L('Não consegui ler essa imagem. Use JPG ou PNG.','Could not read this image. Use JPG or PNG.'));pf.value=''}).then(()=>{sv.disabled=false;sv.textContent=L('SALVAR','SAVE');FM.busy=null})};$('#phx').onclick=()=>{FM.photo='';$('#phv').removeAttribute('src');pf.value=''}}
-  $('#mf').onsubmit=async e=>{e.preventDefault();if(FM.busy)await FM.busy;const fd=new FormData(e.target),ob=Object.assign({},FM.o);
+  const pf=$('#phf');if(pf){pf.onchange=()=>{const f=pf.files[0];if(f)shrink(f,d=>{FM.photo=d;$('#phv').src=d})};$('#phx').onclick=()=>{FM.photo='';$('#phv').removeAttribute('src');pf.value=''}}
+  $('#mf').onsubmit=async e=>{e.preventDefault();const fd=new FormData(e.target),ob=Object.assign({},FM.o);
     SCH[kind]().forEach(f=>{const k=f[0];if(f[2]==='h'||f[2]==='photo')return;const v=String(fd.get(k)||'').trim();if(k.startsWith('mr_')){ob.mr=Object.assign({},ob.mr);ob.mr[k.slice(3)]=v}else ob[k]=v});
     if(!ob[REQ[kind]]){alert(L('Preencha os campos obrigatórios.','Fill in the required fields.'));return}
     ob.id=ob.id||kind[0]+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
@@ -416,8 +411,8 @@ function render(){
   const g=geo(),X=o=>{const k=Math.abs(o);if(!k)return 0;let x=g.w[0]/2+g.gap+g.w[1]/2;if(k>1)x+=g.w[1]/2+g.gap+g.w[2]/2;return Math.sign(o)*x};
   Ls.forEach((p,i)=>{let el=els[p.id];
     if(!el){el=document.createElement('button');el.style.opacity=0;st.appendChild(el);els[p.id]=el;el.addEventListener('click',()=>{const ix=list().findIndex(q=>q.id===p.id);if(ix===sel)openProfile(p.id);else{sel=ix;render()}})}
-    const sig=[p.nick,p.num,p.role,ph(p.photo)].join('|');
-    if(el._s!==sig){el._s=sig;el.innerHTML=`<div class="cd"><div class="ph" aria-hidden="true">${esc((p.nick||'?')[0].toUpperCase())}</div>${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.nick)}" onerror="this.style.display='none'">`:''}<div class="sn">${esc(p.nick)}</div></div><div class="bn">${esc(p.num)}</div>`}
+    const sig=[p.nick,p.num,p.role,(p.photo||'').length].join('|');
+    if(el._s!==sig){el._s=sig;el.innerHTML=`<div class="cd">${p.photo?`<img src="${esc(p.photo)}" alt="${esc(p.nick)}" loading="lazy">`:`<div class="ph" aria-hidden="true">${esc((p.nick||'?')[0].toUpperCase())}</div>`}<div class="sn">${esc(p.nick)}</div></div><div class="bn">${esc(p.num)}</div>`}
     const nn=Ls.length,hh=Math.floor(nn/2),off=((i-sel+nn+hh)%nn)-hh,a=Math.abs(off),k=Math.min(a,2);
     el.className='p'+(off===0?' c':'');el.style.width=g.w[k]+'px';el.style.height=g.h[k]+'px';el.style.marginLeft=-g.w[k]/2+'px';el.style.transform=`translateX(${X(off)}px)`;
     el.style.opacity=a>2?0:a===2?.55:a===1?.92:1;el.style.zIndex=10-a;el.style.pointerEvents=a>2?'none':'auto';el.tabIndex=a>2?-1:0;el.setAttribute('aria-label',p.nick+', '+p.role)});
