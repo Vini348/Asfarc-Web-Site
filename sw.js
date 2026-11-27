@@ -12,6 +12,7 @@ self.addEventListener('fetch', e => {
   if (r.method !== 'GET') return;
   const u = new URL(r.url);
   if (u.hostname.endsWith('supabase.co')) return;
+  if (u.pathname.endsWith('/config.js')) return;
   if (r.mode === 'navigate') {
     e.respondWith(fetch(r).then(x => { const c = x.clone(); caches.open(V).then(ca => ca.put('./', c)); return x; }).catch(() => caches.match('./')));
     return;
