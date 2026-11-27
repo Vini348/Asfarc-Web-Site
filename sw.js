@@ -1,6 +1,6 @@
 /* ASFARC — service worker (cache do app; dados do Supabase sempre online) */
-const V = 'asfarc-v3';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+const V = 'asfarc-v4';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'assets/logo.webp', ...['ancient','anubis','cache','dust2','inferno','mirage','nuke'].map(m => 'assets/maps/' + m + '.jpg')];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL).catch(() => {})).then(() => self.skipWaiting()));
 });
