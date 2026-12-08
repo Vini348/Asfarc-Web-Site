@@ -238,6 +238,24 @@ dialog{color:var(--white)}
 .tl{left:14px}.tn,.tn:nth-child(even){width:100%;margin-left:0;padding:0 0 32px 44px;text-align:left}.tn::after,.tn:nth-child(even)::after{left:5px;right:auto}.tn .ac,.tn:nth-child(even) .ac{left:auto;right:0}
 .mc{grid-template-columns:1fr;gap:6px;padding-right:20px;padding-bottom:50px}.mc .ac{top:auto;bottom:8px}.nt header{padding-right:0;padding-bottom:30px}.nt .ac{top:auto;bottom:auto;left:18px;right:auto;top:60px}.hero{padding-top:10px}}
 @media(prefers-reduced-motion:reduce){.hl,.hl::before,.hl .sw::after{animation:none!important}.hl .sw{display:none}.hero h1 span{animation:none;opacity:1;transform:none}.rv{transform:none;transition:opacity .3s}.p{transition:transform .25s ease-out,opacity .25s}.st::after{transition:none}html{scroll-behavior:auto}}
+#gate{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 50% 20%,#5a0208,#050505 70%);overflow:auto}
+.ga-box{width:min(420px,100%);background:#0b0b0b;border:1px solid #e5091466;box-shadow:0 0 80px #e5091433;padding:30px 28px;text-align:center}
+.ga-box img{width:84px;height:84px;object-fit:contain;margin:0 auto 10px;display:block}
+.ga-box h2{font-family:var(--d);letter-spacing:.14em;font-size:30px;margin:0 0 4px}.ga-box p{color:var(--silver);font-size:14px;margin:0 0 16px}
+.ga-box input{width:100%;margin:0 0 10px;padding:11px 12px;background:#111;border:1px solid var(--line);color:var(--white);border-radius:3px;font:inherit}.ga-box input:focus{border-color:var(--red);outline:0}
+.ga-box .chip{width:100%;cursor:pointer}.ga-sw{margin-top:14px;font-size:13px;color:var(--mut)}.ga-sw a{color:var(--white);cursor:pointer;text-decoration:underline}
+.ga-er{color:#ff7b7b;font-size:13px;min-height:18px;margin-bottom:8px}.ga-er.ok{color:#6bdc8b}
+#admb,#outb{cursor:pointer;padding:6px 9px;font-size:12px}nav .right{gap:6px}@media(max-width:1380px){nav li button{padding-left:7px;padding-right:7px;letter-spacing:.06em}}.ad-n{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:99px;background:var(--red);font-size:12px;line-height:18px}
+#adm{width:min(1100px,96vw)}.ad-box{position:relative;background:#0b0b0b;border:1px solid #e5091477;box-shadow:0 0 90px #e5091433;padding:24px;max-height:90vh;overflow:auto}
+.ad-box h2{font-family:var(--d);letter-spacing:.14em;font-size:30px;margin:0 40px 4px 0}.ad-sub{color:var(--silver);font-size:14px;margin:0 0 14px}
+.ad-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ad-tabs .chip{cursor:pointer}.ad-tabs .chip[aria-pressed=true]{background:var(--red);border-color:var(--red)}
+.ad-empty{padding:26px;text-align:center;color:var(--mut);border:1px dashed var(--line)}.ad-q{width:100%;margin-bottom:12px;padding:10px 12px;background:#111;border:1px solid var(--line);color:var(--white);border-radius:3px;font:inherit}
+.ad-row{display:grid;grid-template-columns:minmax(170px,1fr) 3fr auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);background:#0f0f0f;margin-bottom:8px}
+.ad-row b{display:block;font-size:16px}.ad-row small{display:block;color:var(--mut);font-size:12px;overflow:hidden;text-overflow:ellipsis}
+.ad-pm{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.ad-pm label{display:grid;gap:3px;font-family:var(--d);font-size:12px;letter-spacing:.08em;color:var(--silver)}
+.ad-pm select{background:#111;color:var(--white);border:1px solid var(--line);padding:5px;border-radius:3px;font:inherit;font-size:13px}.ad-pm select:disabled{opacity:.5}
+.ad-ba{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.ad-ba .chip{padding:6px 10px;font-size:12px;cursor:pointer}.ad-ba .ad-dg{border-color:#ff4d4d;color:#ff7b7b}
+@media(max-width:860px){.ad-row{grid-template-columns:1fr}.ad-pm{grid-template-columns:repeat(2,1fr)}.ad-ba{justify-content:flex-start}}
 html.lite .hl::before,html.lite .hl .sw,html.lite #em,html.lite .bg i{display:none}
 html.lite .hl{animation:none}html.lite .wm{filter:none}html.lite .mdl::backdrop,html.lite #tt::backdrop{backdrop-filter:none}html.lite .p::before{display:none}
 /* livro de taticas */
@@ -268,7 +286,7 @@ html.lite .hl{animation:none}html.lite .wm{filter:none}html.lite .mdl::backdrop,
 <nav aria-label="Principal">
   <button class="brand" data-go="home" aria-label="ASFARC - Início"><img class="lg" data-logo alt=""><span class="wm">ASFARC</span></button>
   <ul id="menu"></ul>
-  <div class="right"><button class="chip red" id="inst" hidden data-p="INSTALAR APP" data-e="INSTALL APP">INSTALAR APP</button><button class="chip" id="lang" aria-label="Idioma / Language"></button></div>
+  <div class="right"><button class="chip red" id="inst" hidden data-p="INSTALAR APP" data-e="INSTALL APP">INSTALAR APP</button><button class="chip" id="admb" hidden>👑 PAINEL</button><button class="chip" id="outb" hidden>SAIR</button><button class="chip" id="lang" aria-label="Idioma / Language"></button></div>
 </nav>
 <main>
 <section id="home" class="hero"><div>
@@ -304,6 +322,8 @@ html.lite .hl{animation:none}html.lite .wm{filter:none}html.lite .mdl::backdrop,
 <footer><img data-logo alt=""><div>ASFARC · COUNTER-STRIKE 2</div><small id="sync"></small></footer>
 <dialog id="dlg" aria-label="Perfil"></dialog>
 <dialog id="tt" aria-label="Tática"></dialog>
+<dialog id="adm" class="mdl" aria-label="Painel"></dialog>
+<div id="gate" hidden></div>
 <dialog id="md" class="mdl" aria-label="Form"></dialog>
 <dialog id="cm" class="mdl cmd" aria-label="Confirm"></dialog>
 <div id="toast" role="status"></div>
@@ -351,30 +371,83 @@ const lsSet=(n,a)=>{try{localStorage.setItem('asfarc_v3_'+n,JSON.stringify(a))}c
 const toRow=(n,o)=>{const r={};COLS[n].forEach(k=>{let v=o[k];if(k==='date'||k==='arch_at')v=v||null;else if(k==='arch')v=!!v;else if(k==='mr')v=v||{};else if(k==='t'||k==='day'||k==='rating')v=Number(v)||0;else v=v==null?'':String(v);r[k]=v});return r};
 const fromRow=r=>{const o={};Object.keys(r).forEach(k=>{const v=r[k];o[k]=v==null?(k==='arch'?false:k==='mr'?{}:''):v});return o};
 async function put(n,o){
+  if(SB&&!can(n,'edit'))return toast(L('Sem permissão.','No permission.'));
   if(SB){try{
     if(o.photo&&String(o.photo).startsWith('data:')){const b=await (await fetch(o.photo)).blob(),path='players/'+o.id+'.jpg',up=await SB.storage.from('asfarc').upload(path,b,{upsert:true,contentType:'image/jpeg'});if(up.error)throw up.error;o=Object.assign({},o,{photo:SB.storage.from('asfarc').getPublicUrl(path).data.publicUrl+'?v='+Date.now()})}
     const r=await SB.from(TB[n]).upsert(toRow(n,o));if(r.error)throw r.error;coll[n]=coll[n].filter(x=>x.id!==o.id).concat([o]);changed()}catch(e){fail(e)}return}
   if(DB){try{await DB.collection(n).doc(o.id).set(o)}catch(e){fail(e)}return}
   coll[n]=coll[n].filter(x=>x.id!==o.id).concat([o]);lsSet(n,coll[n]);changed()}
 async function del(n,id){
+  if(SB&&!can(n,'full'))return toast(L('Sem permissão.','No permission.'));
   if(SB){try{const r=await SB.from(TB[n]).delete().eq('id',id);if(r.error)throw r.error;coll[n]=coll[n].filter(x=>x.id!==id);changed()}catch(e){fail(e)}return}
   if(DB){try{await DB.collection(n).doc(id).delete()}catch(e){fail(e)}return}
   coll[n]=coll[n].filter(x=>x.id!==id);lsSet(n,coll[n]);changed()}
 const changed=()=>{if(pend)return;pend=1;requestAnimationFrame(()=>{pend=0;render();renderSecs()})};
 function setSync(){$('#sync').textContent=SB?L('Conectado ao Supabase · dados em tempo real.','Connected to Supabase · live data.'):DB?L('Dados compartilhados em tempo real.','Shared data, updated in real time.'):L('Modo local: os dados ficam salvos só neste navegador.','Local mode: data is saved only in this browser.')}
 const loadJs=u=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=u;s.onload=res;s.onerror=rej;document.head.appendChild(s)});
+/* ===== acesso: login + aprovacao + painel do dono ===== */
+const LV=['none','view','edit','full'],PK={players:'players',matches:'matches',tactics:'tactics',trophies:'trophies',trainings:'training',notes:'training'};
+const SECK=['players','matches','tactics','training','trophies'],SL={players:['Elenco','Roster'],matches:['Partidas','Matches'],tactics:['Táticas','Tactics'],training:['Treinos','Training'],trophies:['Conquistas','Achievements']};
+const SECP={matches:'matches',roster:'players',tactics:'tactics',training:'training',achievements:'trophies'};
+const LVL=()=>({none:L('Sem acesso','No access'),view:L('Só ver','View'),edit:L('Editar','Edit'),full:L('Total','Full')});
+let ME=null,DCH=null,PCH=null,ADM=[],admTab='pending',admQ='',dataOn=false;
+const can=(k,l)=>!SB||(!!ME&&ME.status==='approved'&&(ME.is_owner||LV.indexOf((ME.perms||{})[PK[k]||k]||'none')>=LV.indexOf(l)));
+const vis=id=>!SECP[id]||can(SECP[id],'view');
+const loadT=async n=>{const r=await SB.from(TB[n]).select('*');if(r.error){console.warn(r.error);return}coll[n]=r.data.map(x=>norm(n,fromRow(x)));changed()};
+async function startData(){dataOn=true;await Promise.all(NAMES.map(loadT));loading=false;changed();DCH=SB.channel('asfarc');NAMES.forEach(n=>DCH.on('postgres_changes',{event:'*',schema:'public',table:TB[n]},()=>loadT(n)));DCH.subscribe()}
+function stopData(){if(!dataOn)return;dataOn=false;if(DCH){SB.removeChannel(DCH);DCH=null}NAMES.forEach(n=>coll[n]=[]);loading=true;changed()}
+function hideGate(){$('#gate').hidden=true;document.body.style.overflow=''}
+function showGate(v,msg,ok){const g=$('#gate');g.hidden=false;document.body.style.overflow='hidden';
+  const bn=ME&&ME.status==='banned',T={login:[L('ENTRAR','SIGN IN'),L('Acesso restrito à equipe ASFARC.','ASFARC team members only.')],signup:[L('SOLICITAR ACESSO','REQUEST ACCESS'),L('Crie sua conta. O Luciano precisa aprovar.','Create your account. Luciano has to approve it.')],pending:[L('AGUARDANDO APROVAÇÃO','WAITING FOR APPROVAL'),L('Cadastro enviado! Quando o Luciano liberar, esta tela atualiza sozinha.','Request sent! This screen updates by itself once Luciano approves.')],blocked:[bn?L('ACESSO REMOVIDO','ACCESS REMOVED'):L('SOLICITAÇÃO RECUSADA','REQUEST DECLINED'),L('Fale com o Luciano se acha que isso é um engano.','Talk to Luciano if you think this is a mistake.')]}[v],f=v==='login'||v==='signup',su=v==='signup';
+  g.innerHTML=`<div class="ga-box"><img src="${LOGO}" alt=""><h2>${T[0]}</h2><p>${T[1]}</p>${f?`<form id="gf" data-v="${v}">${su?`<input name="nick" required maxlength="24" placeholder="Nickname" autocomplete="nickname">`:''}<input name="email" type="email" required placeholder="E-mail" autocomplete="email"><input name="pw" type="password" required minlength="6" placeholder="${L('Senha','Password')}" autocomplete="${su?'new-password':'current-password'}"><div class="ga-er${ok?' ok':''}" id="gerr">${esc(msg||'')}</div><button class="chip red" type="submit">${T[0]}</button></form><div class="ga-sw">${su?`${L('Já tem conta?','Have an account?')} <a data-ga="login">${L('Entrar','Sign in')}</a>`:`${L('Primeira vez?','First time?')} <a data-ga="signup">${L('Criar conta','Create account')}</a>`}</div>`:`<button class="chip" data-ga="out">${L('SAIR','SIGN OUT')}</button>`}</div>`}
+function applyAccess(){renderNav();Object.keys(SECP).forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=!vis(id)});$$('[data-add]').forEach(b=>b.hidden=!can(b.dataset.add,'edit'));
+  $('#outb').hidden=!ME;$('#admb').hidden=!(ME&&ME.is_owner);if(ME)$('#outb').title=ME.nick||ME.email||'';changed()}
+function setMe(p){ME=p;if(p.status==='approved'||p.is_owner){hideGate();if(dataOn)NAMES.forEach(loadT);else startData();if(p.is_owner)loadAdm()}else{stopData();showGate(p.status==='pending'?'pending':'blocked')}applyAccess()}
+async function enter(){const u=(await SB.auth.getUser()).data.user;if(!u)return showGate('login');
+  let r=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle();if(!r.data){await new Promise(x=>setTimeout(x,900));r=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle()}
+  if(!r.data)return showGate('login',L('Perfil não encontrado. O acesso.sql foi executado?','Profile not found. Was acesso.sql executed?'));
+  setMe(r.data);if(!PCH)PCH=SB.channel('prof').on('postgres_changes',{event:'*',schema:'public',table:'profiles'},pl=>{const n=pl.new;if(n&&ME&&n.id===ME.id)setMe(n);else if(ME&&ME.is_owner)loadAdm()}).subscribe()}
+function dropAccess(){ME=null;stopData();if(PCH){SB.removeChannel(PCH);PCH=null}ADM=[];if($('#adm').open)$('#adm').close();applyAccess();showGate('login')}
 async function initSb(){
   await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');
   SB=window.supabase.createClient(CFG.url,CFG.key);
-  const load=async n=>{const r=await SB.from(TB[n]).select('*');if(r.error){console.warn(r.error);return}coll[n]=r.data.map(x=>norm(n,fromRow(x)));changed()};
-  await Promise.all(NAMES.map(load));loading=false;changed();
-  const ch=SB.channel('asfarc');NAMES.forEach(n=>ch.on('postgres_changes',{event:'*',schema:'public',table:TB[n]},()=>load(n)));ch.subscribe()}
+  SB.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')dropAccess()});
+  const ss=(await SB.auth.getSession()).data.session;if(ss)await enter();else showGate('login')}
+$('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-ga]');if(!b)return;const a=b.dataset.ga;if(a==='out')SB.auth.signOut();else showGate(a)});
+$('#gate').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),su=f.dataset.v==='signup',btn=f.querySelector('button');btn.disabled=true;
+  try{const r=su?await SB.auth.signUp({email:d.email,password:d.pw,options:{data:{nick:d.nick}}}):await SB.auth.signInWithPassword({email:d.email,password:d.pw});if(r.error)throw r.error;
+    if(su&&!r.data.session)return showGate('login',L('Conta criada! Confirme o e-mail e depois entre.','Account created! Confirm your e-mail, then sign in.'),1);await enter()}
+  catch(er){btn.disabled=false;$('#gerr').textContent=/invalid login/i.test(er.message)?L('E-mail ou senha incorretos.','Wrong e-mail or password.'):/not confirmed/i.test(er.message)?L('Confirme seu e-mail antes de entrar.','Confirm your e-mail first.'):er.message}});
+$('#outb').onclick=()=>SB&&SB.auth.signOut();$('#admb').onclick=()=>openAdm();
+/* painel do dono */
+const grpA=u=>u.status==='approved'?'approved':u.status==='pending'?'pending':'blocked';
+async function loadAdm(){const r=await SB.from('profiles').select('*').order('created_at',{ascending:true});if(r.error){console.warn(r.error);return}ADM=r.data;const n=ADM.filter(u=>u.status==='pending').length;$('#admb').innerHTML='👑 '+L('PAINEL','PANEL')+(n?`<span class="ad-n">${n}</span>`:'');if($('#adm').open)admList()}
+function openAdm(){const d=$('#adm');d.innerHTML=`<div class="ad-box"><button class="x" aria-label="Close" onclick="this.closest('dialog').close()">✕</button><h2>👑 ${L('PAINEL DE CONTROLE','CONTROL PANEL')}</h2><p class="ad-sub">${L('Aprove quem entra, defina o que cada um pode fazer e expulse quando precisar.','Approve who gets in, set what each member can do, and remove people when needed.')}</p><div class="ad-tabs" id="adt"></div><input id="adq" class="ad-q" type="search" placeholder="${L('Buscar por nome ou e-mail…','Search name or e-mail…')}"><div id="adl"></div></div>`;
+  $('#adq').oninput=e=>{admQ=e.target.value.toLowerCase();admList()};d.showModal();admList();loadAdm()}
+function admList(){const T={pending:L('Pendentes','Pending'),approved:L('Membros','Members'),blocked:L('Bloqueados','Blocked')},cnt=k=>ADM.filter(u=>grpA(u)===k).length;
+  $('#adt').innerHTML=Object.keys(T).map(k=>`<button class="chip" data-at="${k}" aria-pressed="${admTab===k}">${T[k]} (${cnt(k)})</button>`).join('');
+  const rows=ADM.filter(u=>grpA(u)===admTab&&((u.nick||'')+' '+(u.email||'')).toLowerCase().includes(admQ));
+  $('#adl').innerHTML=rows.length?rows.map(admRow).join(''):`<div class="ad-empty">${L('Ninguém aqui.','Nobody here.')}</div>`}
+function admRow(u){const o=u.is_owner,p=u.perms||{},lv=LVL(),B=(a,t,c)=>`<button class="chip ${c||''}" data-act="${a}">${t}</button>`,
+  sel=SECK.map(k=>`<label>${esc(SL[k][lang==='pt'?0:1])}<select data-pm="${k}"${o?' disabled':''}>${LV.map(l=>`<option value="${l}"${(o?'full':p[k]||'none')===l?' selected':''}>${lv[l]}</option>`).join('')}</select></label>`).join('');
+  const ac=o?`<span class="bd up">${L('DONO','OWNER')}</span>`:u.status==='pending'?B('approve',L('APROVAR','APPROVE'),'red')+B('reject',L('RECUSAR','DECLINE')):u.status==='approved'?B('pre-view',L('SÓ VER','VIEW'))+B('pre-edit',L('EDITOR','EDITOR'))+B('pre-full',L('TOTAL','FULL'))+B('ban',L('EXPULSAR','REMOVE'),'ad-dg'):B('approve',L('REATIVAR','RESTORE'),'red');
+  return `<div class="ad-row" data-u="${u.id}"><div><b>${esc(u.nick||'—')}</b><small>${esc(u.email||'')}</small><small>${new Date(u.created_at).toLocaleDateString(lang==='pt'?'pt-BR':'en-US')}</small></div><div class="ad-pm">${sel}</div><div class="ad-ba">${ac}</div></div>`}
+async function admUp(id,patch){const r=await SB.from('profiles').update(patch).eq('id',id);if(r.error)return fail(r.error);toast(L('Salvo!','Saved!'));await loadAdm()}
+const rowP=row=>Object.fromEntries([...row.querySelectorAll('[data-pm]')].map(x=>[x.dataset.pm,x.value]));
+$('#adm').addEventListener('click',e=>{const t=e.target.closest('[data-at]');if(t){admTab=t.dataset.at;return admList()}
+  const b=e.target.closest('[data-act]');if(!b)return;const row=b.closest('.ad-row'),id=row.dataset.u,a=b.dataset.act;
+  if(a==='approve'){let p=rowP(row);if(Object.values(p).every(v=>v==='none'))p=Object.fromEntries(SECK.map(k=>[k,'view']));return admUp(id,{status:'approved',perms:p})}
+  if(a==='reject')return admUp(id,{status:'rejected'});
+  if(a.startsWith('pre-'))return admUp(id,{perms:Object.fromEntries(SECK.map(k=>[k,a.slice(4)]))});
+  if(a==='ban'){if(b.dataset.arm)return admUp(id,{status:'banned'});b.dataset.arm=1;const t0=b.textContent;b.textContent=L('CONFIRMAR?','CONFIRM?');setTimeout(()=>{delete b.dataset.arm;b.textContent=t0},4000)}});
+$('#adm').addEventListener('change',e=>{const s=e.target.closest('[data-pm]');if(!s)return;const row=s.closest('.ad-row'),u=ADM.find(x=>x.id===row.dataset.u);if(u&&u.status==='approved')admUp(u.id,{perms:rowP(row)})});
+if(CFG.url&&CFG.key){$('#gate').hidden=false;$('#gate').innerHTML='<div class="ga-box"><h2>ASFARC</h2><p>…</p></div>'}
 async function initAdb(){
   try{DB=window.claude&&claude.use?await Promise.race([claude.use('db'),new Promise(r=>setTimeout(()=>r(null),10000))]):null}catch(e){DB=null}
   if(!DB){NAMES.forEach(n=>coll[n]=lsGet(n).map(x=>norm(n,x)));loading=false;changed();return}
   NAMES.forEach(n=>DB.collection(n).onSnapshot(s=>{coll[n]=s.docs.map(d=>norm(n,Object.assign({},d.data(),{id:d.id})));if(n==='players')loading=false;changed()},()=>{coll[n]=lsGet(n);loading=false;changed()}));
   setTimeout(()=>{if(loading){loading=false;changed()}},10000)}
-async function initData(){let ok=false;if(CFG.url&&CFG.key){try{await initSb();ok=true}catch(e){console.warn(e);SB=null}}if(!ok)await initAdb();setSync()}
+async function initData(){let ok=false;if(CFG.url&&CFG.key){try{await initSb();ok=true}catch(e){console.warn(e);SB=null}}if(!ok){$('#gate').hidden=true;await initAdb()}setSync()}
 /* forms */
 const mapOpt=b=>(b?[['','—']]:[]).concat(MAPD);
 const TIT={players:()=>L('JOGADOR / COMISSÃO','PLAYER / STAFF'),matches:()=>L('PARTIDA','MATCH'),tactics:()=>L('TÁTICA','TACTIC'),trophies:()=>L('CONQUISTA','ACHIEVEMENT'),trainings:()=>L('HORÁRIO DE TREINO','TRAINING SLOT'),notes:()=>L('ANOTAÇÃO DE TREINO','TRAINING NOTE')};
@@ -424,7 +497,7 @@ function confirmDel(k,id){const o=coll[k].find(x=>x.id===id);if(!o)return;const 
   draw();cm.showModal()}
 $('#cm').addEventListener('click',e=>{if(e.target===$('#cm'))$('#cm').close()});
 /* nav & lang */
-function renderNav(){$('#menu').innerHTML=NAVL.map((n,i)=>`<li><button data-go="${IDS[i]}"${IDS[i]===cur?' aria-current="page"':''}>${L(n[1],n[0])}</button></li>`).join('')}
+function renderNav(){$('#menu').innerHTML=NAVL.map((n,i)=>!vis(IDS[i])?'':`<li><button data-go="${IDS[i]}"${IDS[i]===cur?' aria-current="page"':''}>${L(n[1],n[0])}</button></li>`).join('')}
 function applyLang(){document.documentElement.lang=lang==='pt'?'pt-BR':'en';$$('[data-p]').forEach(e=>e.textContent=lang==='pt'?e.dataset.p:e.dataset.e);$('#lang').innerHTML=`<span class="${lang==='pt'?'on':''}">PT</span> / <span class="${lang==='en'?'on':''}">EN</span>`;$('#nsr').placeholder=L('Buscar nas anotações…','Search notes…')}
 $('#lang').onclick=()=>{lang=lang==='pt'?'en':'pt';try{localStorage.setItem('asfarc_lang',lang)}catch(e){}
   ['#md','#cm'].forEach(s=>{if($(s).open)$(s).close()});applyLang();renderNav();renderFilters();setSync();render();renderSecs();if(openId&&$('#dlg').open)openProfile(openId)};
@@ -469,7 +542,7 @@ $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()
 /* sections */
 const IC={e:'<path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/>',a:'<path d="M21 8v13H3V8M1 3h22v5H1zM10 12h4"/>',d:'<path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>'};
 const ib=(a,k,id,t,i)=>`<button data-${a}="${k}" data-id="${id}" title="${t}" aria-label="${t}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[i]}</svg></button>`;
-const abt=(k,id)=>`<div class="ac">${ib('ed',k,id,L('Editar','Edit'),'e')}${ib('ar',k,id,L('Arquivar','Archive'),'a')}${ib('rm',k,id,L('Apagar','Delete'),'d')}</div>`;
+const abt=(k,id)=>{const h=(can(k,'edit')?ib('ed',k,id,L('Editar','Edit'),'e')+ib('ar',k,id,L('Arquivar','Archive'),'a'):'')+(can(k,'full')?ib('rm',k,id,L('Apagar','Delete'),'d'):'');return h?`<div class="ac">${h}</div>`:''};
 const emp=(t,s)=>`<div class="em"><b>${t}</b>${s}</div>`;
 const openAr={};
 function renderArch(k){const e=$('#ar_'+k);if(!e)return;const A=arc(k);
@@ -558,7 +631,7 @@ function drawT(){const d=$('#tt'),{t,sc,pg}=TT,N=pg.length+1,per=two()?2:1,sp=Ma
   const page=n=>{if(n>=N)return per===2?'<div class="bp"></div>':'';if(n===0)return `<div class="bp ct"><span class="bd${t.side==='T'?' up':''}" style="align-self:center">${esc(t.side)} · ${esc(MN[t.map]||t.map)}</span><h2>${esc(t.title)}</h2><div class="sb">${sc.length} ${L('seções','sections')}</div>${sc.length?`<ol>${sc.map((x,i)=>`<li data-pg="${i}">${esc(x.h)}<em>${pg.findIndex(p=>p.includes(x))+2}</em></li>`).join('')}</ol>`:''}<div class="pg">I</div></div>`;
     return `<div class="bp">${pg[n-1].map(x=>(x.h?`<h3>${esc(x.h)}</h3>`:'')+itemsH(x.it)).join('')}<div class="pg">${n+1}</div></div>`};
   const a=TT.i*per;
-  d.innerHTML=`<button class="x" aria-label="Close" id="ttx">✕</button><div class="bk${TT.first?'':' fx'}${TT.dir<0?' bw':''}">${page(a)}${per===2?page(a+1):''}</div><div class="bf"><button class="chip" id="ttp"${TT.i===0?' disabled':''}>‹ ${L('ANTERIOR','PREV')}</button><span>${TT.i+1} / ${sp}</span><button class="chip red" id="ttn"${TT.i>=sp-1?' disabled':''}>${L('PRÓXIMA','NEXT')} ›</button><button class="chip" data-ed="tactics" data-id="${t.id}">${L('EDITAR','EDIT')}</button></div>`;
+  d.innerHTML=`<button class="x" aria-label="Close" id="ttx">✕</button><div class="bk${TT.first?'':' fx'}${TT.dir<0?' bw':''}">${page(a)}${per===2?page(a+1):''}</div><div class="bf"><button class="chip" id="ttp"${TT.i===0?' disabled':''}>‹ ${L('ANTERIOR','PREV')}</button><span>${TT.i+1} / ${sp}</span><button class="chip red" id="ttn"${TT.i>=sp-1?' disabled':''}>${L('PRÓXIMA','NEXT')} ›</button>${can('tactics','edit')?`<button class="chip" data-ed="tactics" data-id="${t.id}">${L('EDITAR','EDIT')}</button>`:''}</div>`;
   TT.first=false;TT.sp=sp;
   $('#ttx').onclick=()=>d.close();$('#ttp').onclick=()=>flip(-1);$('#ttn').onclick=()=>flip(1);
   $$('#tt [data-pg]').forEach(li=>li.onclick=()=>{const n=pg.findIndex(p=>p.includes(sc[+li.dataset.pg]))+1;TT.dir=1;TT.i=Math.floor(n/per);drawT()})}
