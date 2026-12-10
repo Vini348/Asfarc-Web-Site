@@ -245,7 +245,7 @@ dialog{color:var(--white)}
 .ga-box input{width:100%;margin:0 0 10px;padding:11px 12px;background:#111;border:1px solid var(--line);color:var(--white);border-radius:3px;font:inherit}.ga-box input:focus{border-color:var(--red);outline:0}
 .ga-box .chip{width:100%;cursor:pointer}.ga-sw{margin-top:14px;font-size:13px;color:var(--mut)}.ga-sw a{color:var(--white);cursor:pointer;text-decoration:underline}
 .ga-er{color:#ff7b7b;font-size:13px;min-height:18px;margin-bottom:8px}.ga-er.ok{color:#6bdc8b}
-#admb,#outb{cursor:pointer;padding:6px 9px;font-size:12px}nav .right{gap:6px}@media(max-width:1380px){nav li button{padding-left:7px;padding-right:7px;letter-spacing:.06em}}.ad-n{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:99px;background:var(--red);font-size:12px;line-height:18px}
+#admb,#outb,#pwb{cursor:pointer;padding:6px 9px;font-size:12px}nav .right{gap:6px}@media(max-width:1380px){nav li button{padding-left:7px;padding-right:7px;letter-spacing:.06em}}.ad-n{display:inline-block;min-width:18px;margin-left:6px;padding:0 5px;border-radius:99px;background:var(--red);font-size:12px;line-height:18px}
 #adm{width:min(1100px,96vw)}.ad-box{position:relative;background:#0b0b0b;border:1px solid #e5091477;box-shadow:0 0 90px #e5091433;padding:24px;max-height:90vh;overflow:auto}
 .ad-box h2{font-family:var(--d);letter-spacing:.14em;font-size:30px;margin:0 40px 4px 0}.ad-sub{color:var(--silver);font-size:14px;margin:0 0 14px}
 .ad-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.ad-tabs .chip{cursor:pointer}.ad-tabs .chip[aria-pressed=true]{background:var(--red);border-color:var(--red)}
@@ -286,7 +286,7 @@ html.lite .hl{animation:none}html.lite .wm{filter:none}html.lite .mdl::backdrop,
 <nav aria-label="Principal">
   <button class="brand" data-go="home" aria-label="ASFARC - Início"><img class="lg" data-logo alt=""><span class="wm">ASFARC</span></button>
   <ul id="menu"></ul>
-  <div class="right"><button class="chip red" id="inst" hidden data-p="INSTALAR APP" data-e="INSTALL APP">INSTALAR APP</button><button class="chip" id="admb" hidden>👑 PAINEL</button><button class="chip" id="outb" hidden>SAIR</button><button class="chip" id="lang" aria-label="Idioma / Language"></button></div>
+  <div class="right"><button class="chip red" id="inst" hidden data-p="INSTALAR APP" data-e="INSTALL APP">INSTALAR APP</button><button class="chip" id="admb" hidden>👑 PAINEL</button><button class="chip" id="pwb" hidden title="Alterar senha">🔑</button><button class="chip" id="outb" hidden>SAIR</button><button class="chip" id="lang" aria-label="Idioma / Language"></button></div>
 </nav>
 <main>
 <section id="home" class="hero"><div>
@@ -390,7 +390,7 @@ const LV=['none','view','edit','full'],PK={players:'players',matches:'matches',t
 const SECK=['players','matches','tactics','training','trophies'],SL={players:['Elenco','Roster'],matches:['Partidas','Matches'],tactics:['Táticas','Tactics'],training:['Treinos','Training'],trophies:['Conquistas','Achievements']};
 const SECP={matches:'matches',roster:'players',tactics:'tactics',training:'training',achievements:'trophies'};
 const LVL=()=>({none:L('Sem acesso','No access'),view:L('Só ver','View'),edit:L('Editar','Edit'),full:L('Total','Full')});
-let ME=null,DCH=null,PCH=null,ADM=[],admTab='pending',admQ='',dataOn=false;
+let CONF=/type=(signup|email|magiclink)/.test(location.hash),ME=null,DCH=null,PCH=null,ADM=[],admTab='pending',admQ='',dataOn=false;
 const can=(k,l)=>!SB||(!!ME&&ME.status==='approved'&&(ME.is_owner||LV.indexOf((ME.perms||{})[PK[k]||k]||'none')>=LV.indexOf(l)));
 const vis=id=>!SECP[id]||can(SECP[id],'view');
 const loadT=async n=>{const r=await SB.from(TB[n]).select('*');if(r.error){console.warn(r.error);return}coll[n]=r.data.map(x=>norm(n,fromRow(x)));changed()};
@@ -398,10 +398,12 @@ async function startData(){dataOn=true;await Promise.all(NAMES.map(loadT));loadi
 function stopData(){if(!dataOn)return;dataOn=false;if(DCH){SB.removeChannel(DCH);DCH=null}NAMES.forEach(n=>coll[n]=[]);loading=true;changed()}
 function hideGate(){$('#gate').hidden=true;document.body.style.overflow=''}
 function showGate(v,msg,ok){const g=$('#gate');g.hidden=false;document.body.style.overflow='hidden';
-  const bn=ME&&ME.status==='banned',T={login:[L('ENTRAR','SIGN IN'),L('Acesso restrito à equipe ASFARC.','ASFARC team members only.')],signup:[L('SOLICITAR ACESSO','REQUEST ACCESS'),L('Crie sua conta. O Luciano precisa aprovar.','Create your account. Luciano has to approve it.')],pending:[L('AGUARDANDO APROVAÇÃO','WAITING FOR APPROVAL'),L('Cadastro enviado! Quando o Luciano liberar, esta tela atualiza sozinha.','Request sent! This screen updates by itself once Luciano approves.')],blocked:[bn?L('ACESSO REMOVIDO','ACCESS REMOVED'):L('SOLICITAÇÃO RECUSADA','REQUEST DECLINED'),L('Fale com o Luciano se acha que isso é um engano.','Talk to Luciano if you think this is a mistake.')]}[v],f=v==='login'||v==='signup',su=v==='signup';
-  g.innerHTML=`<div class="ga-box"><img src="${LOGO}" alt=""><h2>${T[0]}</h2><p>${T[1]}</p>${f?`<form id="gf" data-v="${v}">${su?`<input name="nick" required maxlength="24" placeholder="Nickname" autocomplete="nickname">`:''}<input name="email" type="email" required placeholder="E-mail" autocomplete="email"><input name="pw" type="password" required minlength="6" placeholder="${L('Senha','Password')}" autocomplete="${su?'new-password':'current-password'}"><div class="ga-er${ok?' ok':''}" id="gerr">${esc(msg||'')}</div><button class="chip red" type="submit">${T[0]}</button></form><div class="ga-sw">${su?`${L('Já tem conta?','Have an account?')} <a data-ga="login">${L('Entrar','Sign in')}</a>`:`${L('Primeira vez?','First time?')} <a data-ga="signup">${L('Criar conta','Create account')}</a>`}</div>`:`<p style="color:var(--mut);font-size:13px">${esc((ME&&ME.email)||'')}</p><button class="chip red" data-ga="re" style="margin-bottom:8px">${L('ATUALIZAR','REFRESH')}</button><button class="chip" data-ga="out">${L('SAIR','SIGN OUT')}</button>`}</div>`}
+  const bn=ME&&ME.status==='banned',T={login:[L('ENTRAR','SIGN IN'),L('Acesso restrito à equipe ASFARC.','ASFARC team members only.')],signup:[L('SOLICITAR ACESSO','REQUEST ACCESS'),L('Crie sua conta. O Luciano precisa aprovar.','Create your account. Luciano has to approve it.')],reset:[L('NOVA SENHA','NEW PASSWORD'),L('Escolha a nova senha da sua conta.','Choose a new password for your account.')],pending:[L('AGUARDANDO APROVAÇÃO','WAITING FOR APPROVAL'),CONF?L('E-mail confirmado! ✅ Agora é só aguardar o Luciano liberar seu acesso. Esta tela atualiza sozinha.','E-mail confirmed! ✅ Now just wait for Luciano to approve you. This screen updates by itself.'):L('Cadastro enviado! Quando o Luciano liberar, esta tela atualiza sozinha.','Request sent! This screen updates by itself once Luciano approves.')],blocked:[bn?L('ACESSO REMOVIDO','ACCESS REMOVED'):L('SOLICITAÇÃO RECUSADA','REQUEST DECLINED'),L('Fale com o Luciano se acha que isso é um engano.','Talk to Luciano if you think this is a mistake.')]}[v],f=!!{login:1,signup:1,reset:1}[v],su=v==='signup',rs=v==='reset';
+  const BT={reset:L('SALVAR SENHA','SAVE PASSWORD')}[v]||T[0];
+  const ft=v==='login'?`${L('Primeira vez?','First time?')} <a data-ga="signup">${L('Criar conta','Create account')}</a><br><span style="font-size:12px">${L('Esqueceu a senha? Peça ao Luciano para definir uma temporária.','Forgot your password? Ask Luciano to set a temporary one.')}</span>`:su?`${L('Já tem conta?','Have an account?')} <a data-ga="login">${L('Entrar','Sign in')}</a>`:`<a data-ga="${ME&&(ME.status==='approved'||ME.is_owner)?'close':'out'}">${L('Cancelar','Cancel')}</a>`;
+  g.innerHTML=`<div class="ga-box"><img src="${LOGO}" alt=""><h2>${T[0]}</h2><p>${T[1]}</p>${f?`<form id="gf" data-v="${v}">${su?`<input name="nick" required maxlength="24" placeholder="Nickname" autocomplete="nickname">`:''}${rs?'':`<input name="email" type="email" required placeholder="E-mail" autocomplete="email">`}${`<input name="pw" type="password" required minlength="6" placeholder="${rs?L('Nova senha','New password'):L('Senha','Password')}" autocomplete="${su||rs?'new-password':'current-password'}">`}${rs?`<input name="pw2" type="password" required minlength="6" placeholder="${L('Repita a nova senha','Repeat new password')}" autocomplete="new-password">`:''}<div class="ga-er${ok?' ok':''}" id="gerr">${esc(msg||'')}</div><button class="chip red" type="submit">${BT}</button></form><div class="ga-sw">${ft}</div>`:`<p style="color:var(--mut);font-size:13px">${esc((ME&&ME.email)||'')}</p><button class="chip red" data-ga="re" style="margin-bottom:8px">${L('ATUALIZAR','REFRESH')}</button><button class="chip" data-ga="out">${L('SAIR','SIGN OUT')}</button>`}</div>`}
 function applyAccess(){renderNav();Object.keys(SECP).forEach(id=>{const e=document.getElementById(id);if(e)e.hidden=!vis(id)});$$('[data-add]').forEach(b=>b.hidden=!can(b.dataset.add,'edit'));
-  $('#outb').hidden=!ME;$('#admb').hidden=!(ME&&ME.is_owner);if(ME)$('#outb').title=ME.nick||ME.email||'';changed()}
+  $('#outb').hidden=!ME;$('#pwb').hidden=!(ME&&(ME.status==='approved'||ME.is_owner));$('#admb').hidden=!(ME&&ME.is_owner);if(ME)$('#outb').title=ME.nick||ME.email||'';changed()}
 function setMe(p){ME=p;if(p.status==='approved'||p.is_owner){hideGate();if(dataOn)NAMES.forEach(loadT);else startData();if(p.is_owner)loadAdm()}else{stopData();showGate(p.status==='pending'?'pending':'blocked')}applyAccess()}
 async function enter(){const u=(await SB.auth.getUser()).data.user;if(!u)return showGate('login');
   let r=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle();if(!r.data){await new Promise(x=>setTimeout(x,900));r=await SB.from('profiles').select('*').eq('id',u.id).maybeSingle()}
@@ -411,14 +413,17 @@ function dropAccess(){ME=null;stopData();if(PCH){SB.removeChannel(PCH);PCH=null}
 async function initSb(){
   await loadJs('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js');
   SB=window.supabase.createClient(CFG.url,CFG.key);
-  SB.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')dropAccess()});
-  const ss=(await SB.auth.getSession()).data.session;if(ss)await enter();else showGate('login')}
-$('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-ga]');if(!b)return;const a=b.dataset.ga;if(a==='out')SB.auth.signOut();else if(a==='re')enter();else showGate(a)});
-$('#gate').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),su=f.dataset.v==='signup',btn=f.querySelector('button');btn.disabled=true;
-  try{const r=su?await SB.auth.signUp({email:d.email,password:d.pw,options:{data:{nick:d.nick}}}):await SB.auth.signInWithPassword({email:d.email,password:d.pw});if(r.error)throw r.error;
+  SB.auth.onAuthStateChange(ev=>{if(ev==='SIGNED_OUT')dropAccess();});
+  const ss=(await SB.auth.getSession()).data.session;if(CONF&&location.hash)history.replaceState(null,'',location.pathname+location.search);
+  if(ss)await enter();else showGate('login',CONF?L('E-mail confirmado! Agora é só entrar.','E-mail confirmed! Now sign in.'):'',CONF)}
+$('#gate').addEventListener('click',e=>{const b=e.target.closest('[data-ga]');if(!b)return;const a=b.dataset.ga;if(a==='out')SB.auth.signOut();else if(a==='re')enter();else if(a==='close')hideGate();else showGate(a)});
+$('#gate').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,d=Object.fromEntries(new FormData(f)),v=f.dataset.v,btn=f.querySelector('button'),RU=/^https?:/.test(location.href)?location.origin+location.pathname:undefined;btn.disabled=true;
+  try{
+    if(v==='reset'){if(d.pw!==d.pw2)throw{message:L('As senhas não são iguais.','Passwords do not match.')};const r=await SB.auth.updateUser({password:d.pw});if(r.error)throw r.error;return await enter()}
+    const su=v==='signup',r=su?await SB.auth.signUp({email:d.email,password:d.pw,options:{data:{nick:d.nick},emailRedirectTo:RU}}):await SB.auth.signInWithPassword({email:d.email,password:d.pw});if(r.error)throw r.error;
     if(su&&!r.data.session)return showGate('login',L('Conta criada! Confirme o e-mail e depois entre.','Account created! Confirm your e-mail, then sign in.'),1);await enter()}
-  catch(er){btn.disabled=false;$('#gerr').textContent=/invalid login/i.test(er.message)?L('E-mail ou senha incorretos.','Wrong e-mail or password.'):/not confirmed/i.test(er.message)?L('Confirme seu e-mail antes de entrar.','Confirm your e-mail first.'):er.message}});
-$('#outb').onclick=()=>SB&&SB.auth.signOut();$('#admb').onclick=()=>openAdm();
+  catch(er){btn.disabled=false;const m=er.message||'';$('#gerr').textContent=/invalid login/i.test(m)?L('E-mail ou senha incorretos.','Wrong e-mail or password.'):/not confirmed/i.test(m)?L('Confirme seu e-mail antes de entrar.','Confirm your e-mail first.'):/rate limit|seconds|too many/i.test(m)?L('Muitas tentativas. Aguarde um pouco e tente de novo.','Too many attempts. Wait a moment and try again.'):m}});
+$('#outb').onclick=()=>SB&&SB.auth.signOut();$('#pwb').onclick=()=>showGate('reset');$('#admb').onclick=()=>openAdm();
 /* painel do dono */
 const grpA=u=>u.status==='approved'?'approved':u.status==='pending'?'pending':'blocked';
 async function loadAdm(){const r=await SB.from('profiles').select('*').order('created_at',{ascending:true});if(r.error){console.warn(r.error);return}ADM=r.data;const n=ADM.filter(u=>u.status==='pending').length;$('#admb').innerHTML='👑 '+L('PAINEL','PANEL')+(n?`<span class="ad-n">${n}</span>`:'');if($('#adm').open)admList()}
@@ -430,15 +435,18 @@ function admList(){const T={pending:L('Pendentes','Pending'),approved:L('Membros
   $('#adl').innerHTML=rows.length?rows.map(admRow).join(''):`<div class="ad-empty">${L('Ninguém aqui.','Nobody here.')}</div>`}
 function admRow(u){const o=u.is_owner,p=u.perms||{},lv=LVL(),B=(a,t,c)=>`<button class="chip ${c||''}" data-act="${a}">${t}</button>`,
   sel=SECK.map(k=>`<label>${esc(SL[k][lang==='pt'?0:1])}<select data-pm="${k}"${o?' disabled':''}>${LV.map(l=>`<option value="${l}"${(o?'full':p[k]||'none')===l?' selected':''}>${lv[l]}</option>`).join('')}</select></label>`).join('');
-  const ac=o?`<span class="bd up">${L('DONO','OWNER')}</span>`:u.status==='pending'?B('approve',L('APROVAR','APPROVE'),'red')+B('reject',L('RECUSAR','DECLINE')):u.status==='approved'?B('pre-view',L('SÓ VER','VIEW'))+B('pre-edit',L('EDITOR','EDITOR'))+B('pre-full',L('TOTAL','FULL'))+B('ban',L('EXPULSAR','REMOVE'),'ad-dg'):B('approve',L('REATIVAR','RESTORE'),'red');
-  return `<div class="ad-row" data-u="${u.id}"><div><b>${esc(u.nick||'—')}</b><small>${esc(u.email||'')}</small><small>${new Date(u.created_at).toLocaleDateString(lang==='pt'?'pt-BR':'en-US')}</small></div><div class="ad-pm">${sel}</div><div class="ad-ba">${ac}</div></div>`}
+  const ac=o?`<span class="bd up">${L('DONO','OWNER')}</span>`:u.status==='pending'?B('approve',L('APROVAR','APPROVE'),'red')+B('reject',L('RECUSAR','DECLINE')):u.status==='approved'?B('pre-view',L('SÓ VER','VIEW'))+B('pre-edit',L('EDITOR','EDITOR'))+B('pre-full',L('TOTAL','FULL'))+B('ban',L('EXPULSAR','REMOVE'),'ad-dg'):B('approve',L('REATIVAR','RESTORE'),'red'),ac2=o?ac:ac+B('pw','🔑 '+L('SENHA','PASSWORD'));
+  return `<div class="ad-row" data-u="${u.id}"><div><b>${esc(u.nick||'—')}</b><small>${esc(u.email||'')}</small><small>${new Date(u.created_at).toLocaleDateString(lang==='pt'?'pt-BR':'en-US')}</small></div><div class="ad-pm">${sel}</div><div class="ad-ba">${ac2}</div></div>`}
 async function admUp(id,patch){const r=await SB.from('profiles').update(patch).eq('id',id);if(r.error)return fail(r.error);toast(L('Salvo!','Saved!'));await loadAdm()}
 const rowP=row=>Object.fromEntries([...row.querySelectorAll('[data-pm]')].map(x=>[x.dataset.pm,x.value]));
-$('#adm').addEventListener('click',e=>{const t=e.target.closest('[data-at]');if(t){admTab=t.dataset.at;return admList()}
+$('#adm').addEventListener('click',async e=>{const t=e.target.closest('[data-at]');if(t){admTab=t.dataset.at;return admList()}
   const b=e.target.closest('[data-act]');if(!b)return;const row=b.closest('.ad-row'),id=row.dataset.u,a=b.dataset.act;
   if(a==='approve'){let p=rowP(row);if(Object.values(p).every(v=>v==='none'))p=Object.fromEntries(SECK.map(k=>[k,'view']));return admUp(id,{status:'approved',perms:p})}
   if(a==='reject')return admUp(id,{status:'rejected'});
   if(a.startsWith('pre-'))return admUp(id,{perms:Object.fromEntries(SECK.map(k=>[k,a.slice(4)]))});
+  if(a==='pw'){const nm=row.querySelector('b').textContent,gen=Array.from(crypto.getRandomValues(new Uint32Array(2)),x=>x.toString(36)).join('').slice(0,10),v=prompt(L('Senha temporária para ','Temporary password for ')+nm+' (mín. 6):',gen);if(!v)return;
+    const r=await SB.rpc('owner_set_password',{uid:id,new_pw:v});if(r.error)return fail(r.error);try{await navigator.clipboard.writeText(v)}catch(_){}
+    return alert(L('Senha definida (e copiada): ','Password set (and copied): ')+v+L('\n\nEnvie para a pessoa e peça para trocá-la no botão 🔑 depois de entrar.','\n\nSend it to the person and ask them to change it with the 🔑 button after signing in.'))}
   if(a==='ban'){if(b.dataset.arm)return admUp(id,{status:'banned'});b.dataset.arm=1;const t0=b.textContent;b.textContent=L('CONFIRMAR?','CONFIRM?');setTimeout(()=>{delete b.dataset.arm;b.textContent=t0},4000)}});
 $('#adm').addEventListener('change',e=>{const s=e.target.closest('[data-pm]');if(!s)return;const row=s.closest('.ad-row'),u=ADM.find(x=>x.id===row.dataset.u);if(u&&u.status==='approved')admUp(u.id,{perms:rowP(row)})});
 if(CFG.url&&CFG.key){$('#gate').hidden=false;$('#gate').innerHTML='<div class="ga-box"><h2>ASFARC</h2><p>…</p></div>'}
